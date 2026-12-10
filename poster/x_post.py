@@ -246,12 +246,39 @@ def post_thread(doc, k, dry):
     return 0
 
 
+def delete_list(path, k):
+    """Delete exactly the tweet ids listed in a delete.json ({"delete_ids": [...]}). Waits out 429s.
+    404 = already gone (counted as deleted). Prints one JSON line."""
+    job = json.load(open(path, encoding="utf-8"))
+    ids = [str(i) for i in job.get("delete_ids", [])]
+    if not ids or not all(i.isdigit() for i in ids):
+        raise SystemExit("REFUSED — delete_ids must be a non-empty list of numeric ids.")
+    deleted, failed = [], []
+    for tid in ids:
+        for attempt in range(4):
+            st, js = call("DELETE", f"/tweets/{tid}", k)
+            if st == 429:
+                wait = int((js or {}).get("retry_after") or 900) if isinstance(js, dict) else 900
+                time.sleep(min(max(wait, 30), 960) + 5)
+                continue
+            break
+        if st == 200 or st == 404:
+            deleted.append(tid)
+        else:
+            failed.append({"id": tid, "http": st})
+    print(json.dumps({"ok": not failed, "deleted": deleted, "failed": failed}))
+    return 0 if not failed else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--file")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--delete")
     a = ap.parse_args()
+    if a.delete:
+        return delete_list(a.delete, load_keys())
     if a.file:
         doc = json.load(open(a.file, encoding="utf-8"))
         doc = doc.get("data", doc)

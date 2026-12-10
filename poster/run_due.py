@@ -94,6 +94,26 @@ def pending():
     return sorted(out)
 
 
+def delete_jobs():
+    """outbox/<job>/delete.json with no result.json and schedule_at <= now: delete exactly those tweet ids."""
+    for p in sorted(glob.glob(os.path.join(ROOT, "outbox", "*", "delete.json"))):
+        d = os.path.dirname(p)
+        if os.path.exists(os.path.join(d, "result.json")):
+            continue
+        job = json.load(open(p, encoding="utf-8"))
+        at = job.get("schedule_at")
+        if not at or datetime.fromisoformat(at.replace("Z", "+00:00")) > now():
+            continue
+        r = subprocess.run([sys.executable, XPOST, "--delete", p], cwd=ROOT, capture_output=True, text=True, timeout=3600)
+        res = last_json(r.stdout) or {"ok": False, "detail": (r.stderr or r.stdout)[-600:]}
+        res.update(job=os.path.basename(d), ran_at=now().strftime("%Y-%m-%dT%H:%M:%SZ"), returncode=r.returncode)
+        with open(os.path.join(d, "result.json"), "w", encoding="utf-8") as f:
+            json.dump(res, f, indent=1)
+        print(json.dumps({"job": res["job"], "ok": res.get("ok"), "deleted": len(res.get("deleted", [])),
+                          "failed": len(res.get("failed", []))}), flush=True)
+        save(f"poster: delete {res['job']}")
+
+
 def drain(minutes):
     """Post each outbox item at its schedule_at, for up to `minutes`. Pulls the branch every loop so items
     staged after the run started are picked up; commits each result right away."""
@@ -103,6 +123,7 @@ def drain(minutes):
     end = time.time() + minutes * 60
     while time.time() < end:
         git("pull", "--rebase", "-q", "origin", "poster")
+        delete_jobs()
         items = pending()
         due = [i for i in items if i[0] <= now()]
         if due:
