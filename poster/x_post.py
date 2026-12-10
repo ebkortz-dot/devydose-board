@@ -187,7 +187,12 @@ def check(k):
 def post_thread(doc, k, dry):
     if doc.get("status") != "approved" and not dry:
         raise SystemExit(f"REFUSED — post status is {doc.get('status')!r}, not 'approved'.")
-    parts = [p.strip() for p in doc.get("parts", []) if p and p.strip()]
+    raw = doc.get("parts", [])
+    if not isinstance(raw, list) or not all(isinstance(p, str) for p in raw):
+        raise SystemExit("REFUSED — parts must be a list of strings (got %s)." % type(raw).__name__)
+    if any(0 < len(p.strip()) < 10 for p in raw):
+        raise SystemExit("REFUSED — a part is under 10 characters; parts look malformed.")
+    parts = [p.strip() for p in raw if p and p.strip()]
     reply = (doc.get("reply") or "").strip()
     if not parts:
         raise SystemExit("REFUSED — no parts to post.")

@@ -1,0 +1,22 @@
+{
+ "title": "Alpha NFL Projections: Week 14",
+ "feature": "NFL Projections",
+ "kind": "thread",
+ "parts": [
+  "🏈 ALPHA NFL PROJECTIONS | Week 14\n\nEvery game, projected by our model: winner, win chance, total.\n\nHonest up front: over a season the market beats us. So we'll show you where our model feels strongest and where it sees things differently 👇",
+  "💪 WHERE WE FEEL STRONGEST\n\n• CHI over MIA: 83% win chance, by 13.0\n• DET over TEN: 83% win chance, by 12.8\n• SEA over NYG: 77% win chance, by 10.2\n• CAR over NO: 72% win chance, by 8.0",
+  "🔍 WHERE WE DIFFER FROM THE MARKET\n\n• MIN @ NE: we have NE by 0.3, market MIN by 4.5 (if Kirk Cousins and Tommy DeVito start)\n• TB @ BAL: we have TB by 1.8, market BAL by 2.5 (if Jacoby Brissett starts)",
+  "📋 We'll grade every projection after the games, wins and misses, every week right here.\n\nWhich game do you think we've got wrong? 👇"
+ ],
+ "reply": "Analysis, not betting advice. Our model is a second opinion: the market is sharper over a season, and we show our report card every week.",
+ "status": "approved",
+ "media": [
+  [
+   "outbox/nflproj-2026w14/m0_0.png"
+  ],
+  [],
+  [],
+  []
+ ],
+ "schedule_at": "2026-12-10T22:00:00.000Z"
+}

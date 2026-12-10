@@ -42,6 +42,9 @@ def main():
                 shutil.copyfile(have[b], os.path.join(out, fn))
                 paths.append(f"outbox/{sid}/{fn}")
             media.append(paths)
+        if not isinstance(doc.get("parts"), list) or not all(isinstance(p, str) for p in doc["parts"]):
+            waiting.append({"doc_id": sid, "error": "parts is not a list of strings; not staged"})
+            continue
         keep = {k: doc[k] for k in ("title", "feature", "kind", "parts", "reply", "quote_url") if k in doc}
         keep.update(status="approved", media=media, schedule_at=doc["schedule_at"])
         json.dump(keep, open(os.path.join(out, "post.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
