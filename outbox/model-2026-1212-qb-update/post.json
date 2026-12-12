@@ -1,0 +1,24 @@
+{
+ "title": "QB model update: what changed + new QB top 10",
+ "feature": "Model Update",
+ "kind": "thread",
+ "parts": [
+  "We changed how the Alpha Draft Signal grades QBs this week.\n\nOne popular idea was to fade recruiting by years in school. I tested it. It did worse than the old model.\n\nThree targeted fixes did better, with one doing most of the work 👇",
+  "1. Recruiting fades as a QB plays. By 600 career pass attempts his star rating no longer moves him. Production carries him.\n\n2. In our top tier, an unrated recruit now grades near a 2-star. Before, a blank rating scored above a real 2-star.",
+  "3. School level, the big one. QBs outside the Power 4 and Notre Dame (G5 and FCS) have gone in Rounds 1-3 far less often than their stats suggest, so that now costs a QB here.\n\nLikely more about how the NFL drafts than talent. Transfer up and it's gone.",
+  "Plus a volume floor (our call, not a fitted number): to sit in our top tier, a QB needs 100 career attempts, or 8 a game over 4+ games this season.\n\nDeuce Knight sits at QB12 until the volume shows up.\n\nG5 QBs the model still likes get their own post.",
+  "QB top 10:\n\n1. Drew Mestemaker, Okla St\n2. Darian Mensah, Miami\n3. C.J. Carr, ND\n4. Julian Sayin, Ohio St\n5. Gunner Stockton, UGA\n6. Devon Dampier, Utah\n7. Kamario Taylor, Miss St\n8. Giovanni Lopez, Wake\n9. Keisean Henderson, Houston\n10. Thomas Castellanos, Texas Tech"
+ ],
+ "reply": "Every QB, every week: the Alpha Draft Signal boards\nhttps://devyalphauniverse.netlify.app/draft-signal/",
+ "status": "approved",
+ "media": [
+  [
+   "outbox/model-2026-1212-qb-update/m0_0.png"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "schedule_at": "2026-12-13T18:00:00.000Z"
+}
