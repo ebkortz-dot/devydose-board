@@ -237,7 +237,11 @@ def post_thread(doc, k, dry):
         if st not in (200, 201):
             print(json.dumps({"ok": False, "failed_at": i, "posted_ids": ids, "http": st, "detail": d}))
             return 1
-        prev = d["data"]["id"]
+        prev = str(((d or {}).get("data") or {}).get("id") or "")
+        if not prev.isdigit():
+            print(json.dumps({"ok": False, "failed_at": i, "posted_ids": ids, "http": st,
+                              "detail": "X accepted the post but returned no post id; stopped so the rest of the thread isn't posted unattached"}))
+            return 1
         ids.append(prev)
         time.sleep(1.5)
     st, me = call("GET", "/users/me", k)
