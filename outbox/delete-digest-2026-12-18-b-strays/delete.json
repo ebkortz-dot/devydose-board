@@ -1,0 +1,12 @@
+{
+ "title": "Delete digest-2026-12-18-b tweets 2-5 (posted unattached)",
+ "approved_by": "Erik (chat, Dec 19): yes, delete and repost",
+ "source": "outbox/_done/digest-2026-12-18-b/result.json posted_ids",
+ "schedule_at": "2026-12-19T18:07:20Z",
+ "delete_ids": [
+  "2133947905073463487",
+  "2133947912635699577",
+  "2133947920294502793",
+  "2133947927957586245"
+ ]
+}
