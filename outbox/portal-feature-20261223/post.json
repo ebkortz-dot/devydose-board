@@ -1,0 +1,20 @@
+{
+ "title": "New feature: the Transfer Portal Tracker page",
+ "feature": "Transfer Portal",
+ "kind": "thread",
+ "parts": [
+  "The Transfer Portal Tracker now has its own page on the site.\n\n85 devy names on the move, ranked by position on the Alpha Draft Signal. Tap one for who reported it and his numbers.\n\nBookmark it before the window opens January 4:\nhttps://devyalphauniverse.netlify.app/transfer-portal/",
+  "New top 100 names since our Dec. 22 graphic:\n\nQB45 TJ Lateef, Nebraska\nTE50 Mason Mini, Cal\nTE59 Reis Kessel, North Dakota State\nQB72 Jaron-Keawe Sagapolutele, Cal\nWR81 Jacory Barney Jr., Nebraska\nWR97 Sean Wilson, Delaware\n\nCal is up to 3 with TE11 Taimane Purcell.",
+  "You'll notice the running backs moved around. I changed the RB model this week: missed tackles forced and yards per route run count now.\n\nTop back on the list: Fame Ijeboi, Purdue, RB33. 53% of the team's carries, 1.29 yards per team play."
+ ],
+ "reply": "",
+ "status": "approved",
+ "media": [
+  [
+   "outbox/portal-feature-20261223/m0_0.png"
+  ],
+  [],
+  []
+ ],
+ "schedule_at": "2026-12-24T21:00:00.000Z"
+}
