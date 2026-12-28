@@ -209,6 +209,8 @@ def post_thread(doc, k, dry):
             print(f"--- {i}/{len(seq)} ({xlen(p)} chars){' [link reply]' if reply and i == len(seq) else ''}\n{p}")
             for path, mime, size in plan[i - 1]:
                 print(f"    [media] {os.path.basename(path)} ({mime}, {size / 1024:,.0f} KB)  {path}")
+        if doc.get("reply_to_id"):
+            print(f"(post 1 replies under {doc['reply_to_id']})")
         print(json.dumps({"dry_run": True, "status": doc.get("status"), "posts": len(seq), "media": n_media,
                           "est_cost_usd": round(0.015 * len(parts) + (0.20 if reply else 0), 3)}))
         return 0
@@ -223,6 +225,10 @@ def post_thread(doc, k, dry):
                 return 1
         media_ids.append(ids_i)
     ids, prev = [], None
+    if doc.get("reply_to_id"):   # resume a thread: post 1 replies under an existing live post
+        prev = str(doc["reply_to_id"])
+        if not prev.isdigit():
+            raise SystemExit("REFUSED — reply_to_id must be a numeric post id.")
     for i, text in enumerate(seq, 1):
         body = {"text": text}
         if media_ids[i - 1]:
