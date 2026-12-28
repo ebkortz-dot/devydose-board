@@ -1,0 +1,16 @@
+{
+ "ok": false,
+ "failed_at": 1,
+ "posted_ids": [],
+ "http": 402,
+ "detail": {
+  "billing_url": "https://console.x.com",
+  "detail": "credits depleted",
+  "status": 402,
+  "title": "Payment Required",
+  "type": "https://api.x.com/2/problems/credits-depleted"
+ },
+ "doc_id": "portal-top10-c-20261226",
+ "ran_at": "2026-12-28T00:00:00Z",
+ "returncode": 1
+}
