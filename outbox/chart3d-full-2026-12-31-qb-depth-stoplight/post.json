@@ -1,0 +1,20 @@
+{
+ "title": "Top 50 QBs in 3-D: GREEN LIGHT, RED LIGHT, through Dec 30",
+ "feature": "3-D Chart",
+ "kind": "thread",
+ "parts": [
+  "🚦 QBs in 3-D: green light, red light\n\nEvery game through Dec 30. Top 50 QBs in the Alpha Draft Signal:\n→ Average depth of target\n↑ Completion rate over expected at that depth (our math)\n🎨 Color: turnover-worthy play rate, green = low",
+  "The top four over expected are all green 👇\nOver expected / depth / turnover-worthy\n\nGunner Stockton (Georgia, #5): +11.0 / 8.8 / 2.3%\nGiovanni Lopez (Wake Forest, #9): +10.8 / 10.4 / 1.7%\nDarian Mensah (Miami, #2): +9.8 / 6.8 / 1.8%\nNoah Fifita (Arizona, #26): +9.5 / 8.9 / 1.9%",
+  "Shortest depth on the chart, 6.8 yards: Mensah +9.8, Malik Washington (Maryland) -5.8\n\nDeepest: Michael Hawkins Jr. (West Virginia), 13.3 yards and still +2.0\n\nRed light: Bryce Underwood (Michigan, SO), -5.6, 5.0% turnover-worthy\n\nWho's your green light? 👇"
+ ],
+ "reply": "Every prospect card, updated weekly:\nhttps://devyalphauniverse.netlify.app/draft-signal/cards/",
+ "status": "approved",
+ "media": [
+  [
+   "outbox/chart3d-full-2026-12-31-qb-depth-stoplight/m0_0.png"
+  ],
+  [],
+  []
+ ],
+ "schedule_at": "2027-01-02T20:00:00.000Z"
+}
